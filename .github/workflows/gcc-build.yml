@@ -2,9 +2,7 @@ name: GCC Build ADC
 run-name: GCC Build ADC
 on:
   push:
-    branches: [ "main" ]
   pull_request:
-    branches: [ "main" ]
 
 jobs:
   build:
@@ -21,7 +19,7 @@ jobs:
             sudo apt-get install -y build-essential gcc g++
 
         - name: Build adc project
-          working-directory: samples\peripheral\adc\continuous_gdma\proj\rtl87x2g\gcc
+          working-directory: samples/peripheral/adc/continuous_gdma/proj/rtl87x2g/gcc
           run: |
             make clean
             make
