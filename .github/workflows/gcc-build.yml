@@ -6,20 +6,30 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-        - name: Checkout
-          uses: actions/checkout@v4
+    - name: Checkout
+      uses: actions/checkout@v4
 
-        - name: Install GCC toolchain
-          run: |
-            sudo apt-get update
-            sudo apt-get install -y build-essential gcc g++
+    - name: Install ARM GCC toolchain
+      run: |
+        wget https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz
+        sudo tar -xf arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz -C /opt/
+        echo "/opt/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi/bin" >> $GITHUB_PATH
 
-        - name: Build adc project
-          working-directory: samples/peripheral/adc/continuous_gdma/proj/rtl87x2g/gcc
-          run: |
-            make clean
-            make
+    - name: Verify toolchain
+      run: |
+        arm-none-eabi-gcc --version
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+
+    - name: Build adc project
+      working-directory: samples/peripheral/adc/continuous_gdma/proj/rtl87x2g/gcc
+      run: |
+        make clean
+        make
+
