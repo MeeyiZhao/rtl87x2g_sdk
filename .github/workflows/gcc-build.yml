@@ -14,17 +14,16 @@ jobs:
 
     - name: Install ARM GCC toolchain
       run: |
-        wget https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz
-        sudo tar -xf arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi.tar.xz -C /opt/
-        echo "/opt/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-eabi/bin" >> $GITHUB_PATH
+        sudo apt-get update
+        sudo apt-get install gcc-arm-none-eabi
 
     - name: Verify toolchain
       run: |
+        which arm-none-eabi-gcc
         arm-none-eabi-gcc --version
 
     - name: Install dependencies
       run: |
-        sudo apt-get update
         sudo apt-get install -y build-essential
 
     - name: Build adc project
